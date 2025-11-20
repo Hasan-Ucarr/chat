@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    
+  
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duygusal Destek Hattı - 7/24 Danışmanlık Hizmeti</title>
+    <meta name="description" content="7/24 profesyonel duygusal destek ve danışmanlık hizmeti. Anonim ve güvenli ortamda uzman danışmanlarla konuşun." />
+    <meta name="keywords" content="duygusal destek, danışmanlık hizmeti, anonim konuşma, destek telefonu, profesyonel yardım" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a0d1a, #2d1a2d, #402640);
+            color: #e0e0e0;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background-color: rgba(20, 10, 20, 0.95);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff4444;
+        }
+
+        nav {
+            position: relative;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0.75rem;
+            display: inline-block;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ff4444;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #2a1a2a;
+            min-width: 160px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            top: 100%;
+            left: 0;
+            z-index: 20;
+            border: 1px solid #402640;
+        }
+
+        .dropdown-content a {
+            color: #b0b0b0;
+            padding: 0.75rem 1rem;
+            display: block;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background: linear-gradient(135deg, #402640, #503250);
+            color: #ff4444;
+        }
+
+        .dropdown:hover .dropdown-content,
+        .dropdown:focus-within .dropdown-content {
+            display: block;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #ff4444;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                display: none;
+                background: rgba(20, 10, 20, 0.95);
+                margin-top: 0.5rem;
+                border-radius: 12px;
+                padding: 1rem 0;
+                backdrop-filter: blur(10px);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav li {
+                width: 100%;
+            }
+
+            nav a {
+                padding: 1rem 2rem;
+                width: 100%;
+                display: block;
+            }
+
+            .dropdown-content {
+                position: relative;
+                box-shadow: none;
+                background: transparent;
+                padding-left: 1rem;
+            }
+
+            .dropdown-content a {
+                padding: 0.5rem 2rem;
+                background: #402640;
+                margin: 0.25rem 0;
+                border-radius: 8px;
+            }
+
+            .dropdown:hover .dropdown-content,
+            .dropdown:focus-within .dropdown-content {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        .profiles-section {
+            background: rgba(30, 15, 30, 0.95);
+            padding: 3rem 1.5rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .profiles-section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+            color: #ff4444;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, #2a1a2a, #3a1f3a);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 68, 68, 0.2);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 68, 68, 0.2);
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            object-fit: cover;
+            border: 4px solid #ff4444;
+            box-shadow: 0 4px 15px rgba(255, 68, 68, 0.3);
+        }
+
+        .profile-card h3 {
+            color: #ff4444;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .profile-description {
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .profile-call-btn {
+            background: linear-gradient(135deg, #ff4444, #cc3333);
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(255, 68, 68, 0.3);
+        }
+
+        .profile-call-btn:hover {
+            background: linear-gradient(135deg, #cc3333, #aa2222);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 68, 68, 0.4);
+        }
+
+        .section {
+            padding: 3rem 1.5rem;
+            background-color: rgba(30, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            margin: 2rem 0;
+        }
+
+        .section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: #ff4444;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, #2a1a2a, #3a1f3a);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 68, 68, 0.2);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 68, 68, 0.2);
+        }
+
+        .feature-box h3 {
+            margin-bottom: 1rem;
+            color: #ff4444;
+        }
+
+        .feature-box p {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #1a0d1a, #2d1a2d);
+            color: #e0e0e0;
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+
+        .contact-section h2 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .phone {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff4444, #cc3333);
+            color: #fff;
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            box-shadow: 0 6px 20px rgba(255, 68, 68, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .phone:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 68, 68, 0.6);
+        }
+
+        .phone a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #0a050a, #1a0d1a);
+            color: #808080;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .floating-call {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: linear-gradient(135deg, #ff4444, #cc3333);
+            color: #fff;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 6px 20px rgba(255, 68, 68, 0.4);
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .floating-call:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 68, 68, 0.6);
+        }
+
+        @media (max-width: 600px) {
+            .profiles-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .profile-image {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">Sohbet Hattı</div>
+            <div class="menu-toggle" aria-label="Menüyü aç/kapat" tabindex="0">&#9776;</div>
+            <nav>
+                <ul>
+                    <li class="dropdown" tabindex="0">
+                        <a href="#">Hizmetler</a>
+                        <div class="dropdown-content" aria-label="Hizmetler menüsü">
+                            <a href="#hizmetler">Anonim Destek</a>
+                            <a href="#hizmetler">7/24 Hizmet</a>
+                            <a href="#hizmetler">Empati ve Anlayış</a>
+                        </div>
+                    </li>
+                    <li class="dropdown" tabindex="0">
+                        <a href="#">Gizlilik</a>
+                        <div class="dropdown-content" aria-label="Gizlilik menüsü">
+                            <a href="#gizlilik">Kayıt Tutmama Politikası</a>
+                            <a href="#gizlilik">Veri Güvenliği</a>
+                            <a href="#gizlilik">Anonim Kalma</a>
+                        </div>
+                    </li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="profiles-section">
+                <div class="profiles-grid">
+            <div class="profile-card">
+                <img src="https://ucuzsigortaci.com/resim/2.jpg" alt="Yasemin" class="profile-image">
+                <h3>Yasemin</h3>
+                <p class="profile-description">Telefonun Ucunda Seni Bekliyorum.</p>
+                <a href="tel:004456018395" class="profile-call-btn">📞 HEMEN ARA</a>
+            </div>
+            
+            <div class="profile-card">
+                <img src="https://ucuzsigortaci.com/resim/1.jpg" alt="Ahu" class="profile-image">
+                <h3>Ahu</h3>
+                <p class="profile-description">Sıkma Canını. Ben Buradayım.</p>
+                <a href="tel:004456018395" class="profile-call-btn">📞 HEMEN ARA</a>
+            </div>
+            
+            <div class="profile-card">
+                <img src="https://ucuzsigortaci.com/resim/4.jpg" alt="Ece" class="profile-image">
+                <h3>Ece</h3>
+                <p class="profile-description">Rahatlamak İçin Tam Zamanı</p>
+                <a href="tel:004456018395" class="profile-call-btn">📞 HEMEN ARA</a>
+            </div>
+            
+            <div class="profile-card">
+                <img src="https://ucuzsigortaci.com/resim/3.jpg" alt="Ela" class="profile-image">
+                <h3>Ela</h3>
+                <p class="profile-description">Canın mı Sıkılıyor? Ne Yapacağını Biliyorsun.</p>
+                <a href="tel:004456018395" class="profile-call-btn">📞 HEMEN ARA</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="hizmetler" class="section">
+        <h2>Hizmetlerimiz</h2>
+        <div class="features">
+            <div class="feature-box">
+                <h3>Anonim Destek</h3>
+                <p>Kimlik bilgilerinizi paylaşmadan, güvenli ve gizli bir ortamda destek alın.</p>
+            </div>
+            <div class="feature-box">
+                <h3>7/24 Ulaşılabilirlik</h3>
+                <p>Günün her saatinde, dilediğiniz zaman destek hattımıza ulaşabilirsiniz.</p>
+            </div>
+            <div class="feature-box">
+                <h3>Empati ve Anlayış</h3>
+                <p>Profesyonel destekçilerimiz sizi yargılamadan dinler ve anlamaya çalışır.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gizlilik" class="section">
+        <h2>Gizlilik Politikamız</h2>
+        <div class="features">
+            <div class="feature-box">
+                <h3>Kayıt Tutmama Politikası</h3>
+                <p>Görüşmeleriniz kesinlikle kaydedilmez ve üçüncü kişilerle paylaşılmaz.</p>
+            </div>
+            <div class="feature-box">
+                <h3>Veri Güvenliği</h3>
+                <p>Tüm bağlantılarınız SSL protokolü ile şifrelenir ve KVKK kurallarına uygun korunur.</p>
+            </div>
+            <div class="feature-box">
+                <h3>Anonim Kalma</h3>
+                <p>Konuşmalarınızda kimliğiniz gizli kalır, hiçbir kişisel bilginiz açığa çıkmaz.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="iletisim" class="contact-section">
+        <h2>İletişim</h2>
+        <p>Bize ulaşmak için sadece bir telefonunuz yeterlidir.</p>
+        <div class="phone"><a href="tel:004456018395">004456018395</a></div>
+        <p>Aramalar operatörünüzün tarifesi üzerinden ücretlendirilir. Gizli ek ücret yoktur.</p>
+        <p><strong>Önemli Uyarı:</strong> Bu hizmet profesyonel duygusal destek ve danışmanlık amaçlıdır. Acil durumlar için 112'yi arayın.</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Duygusal Destek Hattı. Tüm hakları saklıdır.</p>
+        <p>Bu hizmet profesyonel duygusal destek ve danışmanlık amaçlıdır. 7/24 erişim ile uzman danışmanlarla konuşabileceğiniz güvenli bir platform sunar.</p>
+        <p><strong>Kullanım Şartları:</strong> Bu hizmet 18 yaş üstü kullanıcılar içindir. Hizmet sadece duygusal destek ve danışmanlık amaçlıdır.</p>
+    </footer>
+
+    <a href="tel:004456018395" class="floating-call" aria-label="HEMEN ARA">📞 HEMEN ARA</a>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navUl = document.querySelector('nav ul');
+
+        menuToggle.addEventListener('click', () => {
+            navUl.classList.toggle('active');
+        });
+
+        menuToggle.addEventListener('keydown', (e) => {
+            if(e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                navUl.classList.toggle('active');
+            }
+        });
+    </script>
+</body>
+</html>
